@@ -1,0 +1,8 @@
+from quantum_AES.bb84_simulation import bb84_key_exchange
+
+def generate_qkd_key(eavesdrop=False):
+    key, error = bb84_key_exchange(num_bits=256, eavesdrop=eavesdrop)
+    detected = error > 11
+    # Convert key bytes to hex string for JSON serialization
+    key_hex = key.hex() if isinstance(key, bytes) else key
+    return key_hex, error, detected
